@@ -128,6 +128,26 @@ class DuplicateTests(unittest.TestCase):
         db.close()
         self.assertEqual(dup.report(self.config)["duplicate_group_count"], 0)
 
+    def test_explicitly_stale_hash_cannot_restore_false_duplicate_on_stat_match(self):
+        items = [self.seed("one.jpg", b"copy"), self.seed("two.jpg", b"copy")]
+        self.run_hash(items)
+        path = self.photos / "two.jpg"
+        old = path.stat()
+        # The metadata scan observes a change before the original timestamps are restored.
+        path.write_bytes(b"else")
+        os.utime(path, ns=(old.st_atime_ns, old.st_mtime_ns + 1000000000))
+        jid = baseline.create_job(self.config, items[1:])
+        self.assertEqual(baseline.run_job(self.config, jid)["items"], {"done": 1})
+        os.utime(path, ns=(old.st_atime_ns, old.st_mtime_ns))
+        self.assertEqual(dup.report(self.config)["duplicate_group_count"], 0)
+        _, limited = self.run_hash(items, max_read_bytes=0)
+        self.assertEqual(dup.report(self.config)["duplicate_group_count"], 0)
+        self.assertEqual(limited["job"]["status"], "budget_exhausted")
+        _, result = self.run_hash(items)
+        self.assertEqual(dup.report(self.config)["duplicate_group_count"], 0)
+        self.assertEqual(result["items"], {"skipped": 1, "done": 1})
+        self.assertEqual(result["program_read_bytes_observed"], 4)
+
     def test_budget_persists_and_does_not_overread(self):
         items = [self.seed("one.jpg", b"copy"), self.seed("two.jpg", b"copy")]
         jid, result = self.run_hash(items, max_read_bytes=4)
