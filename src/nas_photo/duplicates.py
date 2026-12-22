@@ -87,8 +87,12 @@ def create_hash_job(config, items, opts):
 
 
 def current_state(db, fid, state):
+    # A temporary probe failure may retain a reusable pointer. Never let it
+    # turn stale or interrupted verification into a cache hit on the next run.
     db.execute("""INSERT INTO hash_current(file_id,status,checked_at) VALUES (?,?,?)
-               ON CONFLICT(file_id) DO UPDATE SET status=excluded.status,checked_at=excluded.checked_at""", (fid, state, stamp()))
+               ON CONFLICT(file_id) DO UPDATE SET status=excluded.status,checked_at=excluded.checked_at,
+               hash_id=CASE WHEN hash_current.status IN ('valid','unavailable') THEN hash_current.hash_id END""",
+               (fid, state, stamp()))
 
 
 def safe_progress(config, value):
@@ -193,7 +197,7 @@ def run_hash_job(config, jid, retry_failed=False, worker_fn=None):
                     continue
                 live = response["result"]
                 old = db.execute("""SELECT h.* FROM hash_current c JOIN hash_observations h ON h.hash_id=c.hash_id
-                                 WHERE c.file_id=?""", (item["file_id"],)).fetchone()
+                                 WHERE c.file_id=? AND c.status IN ('valid','unavailable')""", (item["file_id"],)).fetchone()
                 if old and old["status"] == "valid" and old["fingerprint"] == live["fingerprint"] and old["implementation"] == IMPLEMENTATION and not opts["force_rehash"]:
                     with db:
                         current_state(db, item["file_id"], "valid")
