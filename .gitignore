@@ -2,6 +2,7 @@
 *
 !*/
 !.gitignore
+!/LICENSE
 !pyproject.toml
 !requirements*.txt
 !ruff.toml

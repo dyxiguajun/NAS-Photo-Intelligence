@@ -35,3 +35,7 @@ python3 nas_photo_cli.py similarity --help
 [配置模板](config/example.json)和[清单样例](config/manifest.example.json)说明了输入格式。扫描和哈希以提供的文件清单和读取预算为准。元数据提取使用 ExifTool，视频探测使用 FFmpeg 的 `ffprobe`。图像依赖和合成数据测试的准备步骤见[外部审查入口](docs/AI_REVIEW.md#6-如何运行测试)。
 
 [交接记录](HANDOFF.md)收录各阶段背景，[维护状态](docs/maintenance/STATE.md)记录最近一次公开核对。生产照片、原始数据库和真实清单保存在本地工作区。
+
+## 许可
+
+项目自有代码和文档采用 [MIT + NO CLAUDE (MITNC-1.0)](LICENSE)。公开访问不代表向 Anthropic 或许可第 2 条列明的其他被排除方授予使用权。第三方工具和依赖保留各自的许可。
