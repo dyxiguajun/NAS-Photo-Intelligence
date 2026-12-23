@@ -1,6 +1,6 @@
 # 外部 AI 审查入口（静态索引 / Markdown 镜像）
 
-本文件是面向 ChatGPT、Claude 与普通网页抓取工具的**纯文本索引**，无需 GitHub 登录。
+本文件是供外部审查使用的**纯文本索引**，无需 GitHub 登录。当前版本的使用范围见 [MITNC-1.0](../LICENSE) 第 2 条。
 渲染版见 `docs/index.html`（GitHub Pages 入口），可机读版本见 `docs/ai-portal/manifest.json`，访问实测见 `docs/ai-portal/ACCESS_REPORT.md`。
 
 - 公开仓库：https://github.com/dyxiguajun/NAS-Photo-Intelligence

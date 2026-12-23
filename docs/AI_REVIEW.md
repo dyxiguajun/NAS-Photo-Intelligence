@@ -1,12 +1,12 @@
 # 外部 AI 审查入口
 
-本仓库当前为 **public**。ChatGPT、Claude Chat 或其他外部审查者可直接读取，无需 GitHub 登录或授权凭据。请勿要求上传生产照片、原始 SQLite、完整恢复索引或 NAS 凭据。
+本仓库当前为 **public**，无需 GitHub 登录即可读取。使用须遵守 [MITNC-1.0](../LICENSE)，公开访问不向 Anthropic 或第 2 条所列其他被排除方授予使用权。请勿要求上传生产照片、原始 SQLite、完整恢复索引或 NAS 凭据。
 
 本文件是外部 AI 审查的单一入口，不替代本地权威状态。运行时权威状态以 Codex 维护的 `reports/agent-coordination/STATE.json` 与 `PROJECT_STATUS.md` 为准；该目录不进入 Git。
 
 最后核对：2026-11-11（America/Los_Angeles）；核对时 `main` 合并提交为 `8182720`（PR #7）。最新提交始终以 GitHub `main` HEAD 为准。
 
-### 纯文本访问地址（推荐给 ChatGPT / Claude）
+### 纯文本访问地址
 
 GitHub 页面若受脚本、登录或抓取限制，直接读取以下 raw 文件：
 
